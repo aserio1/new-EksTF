@@ -9,7 +9,22 @@ export QUEUE_ARN="arn:aws:sqs:us-east-1:314410645069:$QUEUE_NAME"
 
 aws sqs get-queue-attributes --queue-url https://sqs.us-east-1.amazonaws.com/314410645069/elis-ets-document-classification-events-smktest-sqs-dlq --attribute-names Policy --region us-east-1 --query 'Attributes.Policy' --output text | jq .
 
+773 sqs % aws sqs get-queue-attributes --queue-url https://sqs.us-east-1.amazonaws.com/314410645069/elis-ets-document-classification-events-smktest-sqs-dlq --attribute-names Policy --region us-east-1 --query 'Attributes.Policy' --output text | jq .
 
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::314410645069:root"
+      },
+      "Action": "sqs:*",
+      "Resource": "arn:aws:sqs:us-east-1:314410645069:elis-ets-document-classification-events-smktest-sqs-dlq"
+    }
+  ]
+}
 
 
 
