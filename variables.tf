@@ -1,3 +1,6 @@
+can you do some research and see if this sqs has cross account access? If it does we need include prod account access as well 
+elis-ets-document-classification-events-smktest-sqs-dlq
+
 aws sqs list-queues --region us-east-1 --output table
 
 export AWS_PAGER=""
