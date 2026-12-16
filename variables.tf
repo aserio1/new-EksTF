@@ -1,5 +1,21 @@
 can you do some research and see if this sqs has cross account access? If it does we need include prod account access as well 
 elis-ets-document-classification-events-smktest-sqs-dlq
+####################
+export AWS_PAGER=""
+export REGION="us-east-1"
+export QUEUE_NAME="elis-ets-document-classification-events-smktest-sqs-dlq"
+export QUEUE_URL="https://sqs.us-east-1.amazonaws.com/314410645069/$QUEUE_NAME"
+export QUEUE_ARN="arn:aws:sqs:us-east-1:314410645069:$QUEUE_NAME"
+
+aws sqs get-queue-attributes --queue-url https://sqs.us-east-1.amazonaws.com/314410645069/elis-ets-document-classification-events-smktest-sqs-dlq --attribute-names Policy --region us-east-1 --query 'Attributes.Policy' --output text | jq .
+
+
+
+
+
+
+
+######################################################
 
 aws sqs list-queues --region us-east-1 --output table
 
